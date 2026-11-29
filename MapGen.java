@@ -1,0 +1,7 @@
+class MapGen {
+
+    public MapGen() {
+
+    }
+
+}

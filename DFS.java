@@ -131,8 +131,8 @@ public class DFS {
         LinkedList neighbors = edges.get(current);
         if (neighbors != null) {
             for (ListNode link = neighbors.getHead(); link != null;
-                 link = link.next) {
-                Node next = link.data;
+                 link = link.getNext()) {
+                Node next = link.getData();
                 Integer nextRow = rowOf.get(next);
 
                 // prevent invalid/backward edges and cycles.

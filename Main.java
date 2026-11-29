@@ -6,7 +6,6 @@ public class Main {
 
         map.generateMap();
 
-        map.printMap();
 
     }
 

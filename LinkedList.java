@@ -1,7 +1,12 @@
 class ListNode {
 
-    public Node data;
-    public ListNode next;
+    private Node data;
+    public Node getData() {return data;}
+
+    private ListNode next;
+    public void setNext(ListNode next) {this.next = next;}
+
+    public ListNode getNext() {return next;}
 
     public ListNode(Node data) {
         this.data = data;
@@ -14,6 +19,8 @@ class ListNode {
 public class LinkedList {
 
     private ListNode head;
+    public ListNode getHead() {return head;}
+    
     private ListNode tail;
 
     public void add(Node node) {
@@ -25,13 +32,12 @@ public class LinkedList {
             tail = newNode;   
         }
         else {
-            tail.next = newNode;
+            tail.setNext(newNode);
             tail = newNode;
         }
 
     }
 
-    public ListNode getHead() {return head;}
 
     public boolean isEmpty() {return head == null;}
 

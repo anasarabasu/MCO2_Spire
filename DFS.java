@@ -179,34 +179,34 @@ public class DFS {
         list.add(to);
     }
 
-    public static void main(String[] args) {
-        Node[][] sample = new Node[4][2];
-        Node start = new Node(0, 0, 0, NodeType.ENEMY);
-        Node treasure = new Node(1, 1, 0, NodeType.TREASURE);
-        Node enemy = new Node(2, 1, 1, NodeType.ENEMY);
-        Node mystery = new Node(3, 2, 0, NodeType.MYSTERY);
-        Node treasure2 = new Node(4, 2, 1, NodeType.TREASURE);
-        Node end = new Node(5, 3, 0, NodeType.REST);
+    // public static void main(String[] args) {
+    //     Node[][] sample = new Node[4][2];
+    //     Node start = new Node(0, 0, 0, NodeType.ENEMY);
+    //     Node treasure = new Node(1, 1, 0, NodeType.TREASURE);
+    //     Node enemy = new Node(2, 1, 1, NodeType.ENEMY);
+    //     Node mystery = new Node(3, 2, 0, NodeType.MYSTERY);
+    //     Node treasure2 = new Node(4, 2, 1, NodeType.TREASURE);
+    //     Node end = new Node(5, 3, 0, NodeType.REST);
 
-        sample[0][0] = start;
-        sample[1][0] = treasure;
-        sample[1][1] = enemy;
-        sample[2][0] = mystery;
-        sample[2][1] = treasure2;
-        sample[3][0] = end;
+    //     sample[0][0] = start;
+    //     sample[1][0] = treasure;
+    //     sample[1][1] = enemy;
+    //     sample[2][0] = mystery;
+    //     sample[2][1] = treasure2;
+    //     sample[3][0] = end;
 
-        Map<Node, LinkedList> edges = new IdentityHashMap<>();
-        addTestEdge(edges, start, treasure);
-        addTestEdge(edges, start, enemy);
-        addTestEdge(edges, treasure, mystery);
-        addTestEdge(edges, treasure, treasure2);
-        addTestEdge(edges, enemy, treasure2);
-        addTestEdge(edges, mystery, end);
-        addTestEdge(edges, treasure2, end);
+    //     Map<Node, LinkedList> edges = new IdentityHashMap<>();
+    //     addTestEdge(edges, start, treasure);
+    //     addTestEdge(edges, start, enemy);
+    //     addTestEdge(edges, treasure, mystery);
+    //     addTestEdge(edges, treasure, treasure2);
+    //     addTestEdge(edges, enemy, treasure2);
+    //     addTestEdge(edges, mystery, end);
+    //     addTestEdge(edges, treasure2, end);
 
-        for (Result result : findAll(sample, edges).values()) {
-            System.out.println(result);
-            System.out.printf("Time: %.6f ms%n%n", result.getElapsedMillis());
-        }
-    }
+    //     for (Result result : findAll(sample, edges).values()) {
+    //         System.out.println(result);
+    //         System.out.printf("Time: %.6f ms%n%n", result.getElapsedMillis());
+    //     }
+    // }
 }

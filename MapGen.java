@@ -1,3 +1,5 @@
+import java.util.IdentityHashMap;
+import java.util.Map;
 import java.util.Random;
 
 class MapGen {
@@ -6,6 +8,8 @@ class MapGen {
     private int rows = 12;
 
     private Node[][] grid;
+    public Node[][] getGrid() {return grid;}
+
     private Node[] nodes;
 
     private int nodeID = 0;
@@ -20,17 +24,39 @@ class MapGen {
 
     }
     
+    public Map<Node, LinkedList> getEdges() {
+
+        Map<Node, LinkedList> edges = new IdentityHashMap<>();
+
+        for(Node node : nodes) {
+            if(node == null) continue;
+
+            LinkedList list = new LinkedList();
+            ListNode current = node.getNeighbors().getHead();
+
+            while(current != null) {
+                list.add(current.getData());
+                current = current.getNext();
+            }
+
+            edges.put(node, list);
+        }
+
+        return edges;
+    }
+
     // --------------------
 
     public void generateMap() {
 
         generateFirstRow();
         for(int row = 1; row < rows; row++) generateNextRow(row);
+
         fixConsecutive();
 
-        // generateEdges();
         printMap();
-        printEdges();
+        printAdjList();
+        printAdjMatrix();
 
     }
 
@@ -219,164 +245,18 @@ class MapGen {
 
     }
 
-
     // --------------------
-
-    // private void generateEdges() {
-
-    //     for(int row = 0; row < rows-1; row++) {
-    //         for(int col = 0; col < cols; col++) {
-    //             Node current = grid[row][col];
-
-    //             if(current != null) connectNode(current);
-    //         }
-    //     }
-
-    // }
-
-    // private void connectNode(Node current) {
-
-    //     // int row = current.getRow();
-    //     // int col = current.getCol();
-
-    //     // // search by distance: 0, +-1, +-2
-    //     // for(int offset = 0; offset <= 2; offset++) {
-
-    //     //     int left = col - offset;
-    //     //     int right = col + offset;
-
-    //     //     if(tryConnect(current, row + 1, left)) break;
-    //     //     if(right != left && tryConnect(current, row + 1, right)) break;
-
-    //     // }
-    //     Node[] possibleNodes = new Node[5];
-    //     int count = 0;
-
-    //     int row = current.getRow();
-    //     int col = current.getCol();
-
-    //     for(int offset = -2; offset <= 2; offset++) {
-    //         int nextCol = col + offset;
-
-    //         if(nextCol >= 0 && nextCol < 8) {
-    //             Node target = grid[row+1][nextCol];
-
-    //             if(target != null) {
-    //                 possibleNodes[count] = target;
-    //                 count++;
-    //             }
-    //         }
-    //     }
-
-    //     if(count == 0) return;
-
-    //     // ensures theres always one connections and doesnt terminate
-    //     int first = random.nextInt(count);
-    //     current.addEdge(possibleNodes[first]);
-    //     possibleNodes[first] = null;
-
-    //     // random connections
-    //     int remaining = count - 1;
-    //     int connections = random.nextInt(0, 2);
-        
-    //     if(connections > remaining) connections = remaining;
-
-    //     while(connections > 0) {
-    //         int index = random.nextInt(count);
-            
-    //         if(possibleNodes[index] != null) {
-    //             current.addEdge(possibleNodes[index]);
-    //             possibleNodes[index] = null;
-    //             connections--;
-
-    //         }
-    //     }
-        
-    // }
-
-
-    // private boolean tryConnect(Node current, int row, int col) {
-
-    //     if(col < 0 || col >= cols) return false;
-
-    //     Node target = grid[row][col];
-
-    //     if(target == null) return false;
-    //     if(createsIntersection(current, target)) return false;
-
-    //     current.addEdge(target);
-
-    //     return true;
-
-    // }
-
-
-    // // private boolean createsIntersection(Node current, Node target) {
-
-    // //     int sourceCol = current.getCol();
-    // //     int targetCol = target.getCol();
-
-    // //     for(int col = 0; col < cols; col++) {
-    // //         Node other = grid[current.getRow()][col];
-
-    // //         if(other == null || other == current) continue;
-
-    // //         ListNode neighbor = other.getNeighbors().getHead();
-
-    // //         while(neighbor != null) {
-    // //             Node otherTarget = neighbor.data;
-
-    // //             int otherSourceCol = other.getCol();
-    // //             int otherTargetCol = otherTarget.getCol();
-
-    // //             // current is on the left
-    // //             if(sourceCol < otherSourceCol) 
-    // //                 if(targetCol > otherTargetCol) return true;
-
-    // //             // current is on the right
-    // //             else if(sourceCol > otherSourceCol) 
-    // //                 if(targetCol < otherTargetCol) return true;
-
-    // //             neighbor = neighbor.next;
-    // //         }
-    // //     }
-
-    // //     return false;
-
-    // // }
-
-    // // --------------------
-
-
-    // --------------------
-
-    public void printEdges() {
-
-        for(Node node : nodes) {
-            if(node != null) {
-                System.out.print(node.getId() + " -> ");
-
-                ListNode current = node.getNeighbors().getHead();
-
-                while(current != null) {
-                    System.out.print(current.getData().getId() + " ");
-                    current = current.getNext();
-
-                }
-                System.out.println();
-            }
-        }
-    }
-
 
     public void printMap() {
+
+        System.out.println("\nMAP\n");
 
         for(int row = 0; row < rows; row++) {
             System.out.print("|");
 
             for(int col = 0; col < cols; col++) {
-                if(grid[row][col] == null) System.out.print("     |");
-                else System.out.print(String.format("%02d", grid[row][col].getId()) + " " + getSymbol(grid[row][col].getType()) + " |");
+                if(grid[row][col] == null) System.out.print("      |");
+                else System.out.print(String.format(" %02d", grid[row][col].getId()) + " " + getSymbol(grid[row][col].getType()) + " |");
             }
 
             System.out.println();
@@ -384,6 +264,52 @@ class MapGen {
         
     }
 
+    public void printAdjList() {
+
+        System.out.println("\nADJACENCY LIST\n");
+        for(Node node : nodes) {
+            if(node != null) {
+                System.out.print(String.format("%02d: ", node.getId()));
+
+                ListNode current = node.getNeighbors().getHead();
+
+                while(current != null) {
+                    System.out.print(current.getData().getId() + " ");
+                    current = current.getNext();
+                }
+                System.out.println();
+            }
+        }
+
+    }
+
+    public void printAdjMatrix() {
+
+        System.out.print("\nADJACENCY MATRIX\n|    ");
+        for(int i = 0; i < nodeID; i++) System.out.print("| " + String.format("%02d", i) + " ");
+        System.out.println("|");
+
+        for(int i = 0; i < nodeID; i++) {
+            System.out.print("| " + String.format("%02d", i) + " ");
+
+            for(int j = 0; j < nodeID; j++) System.out.print("| " + ((hasEdge(nodes[i], nodes[j])) ? "##" : "  ") + " ");
+            System.out.println("|");
+        }
+
+    }
+
+    private boolean hasEdge(Node parent, Node child) {
+        
+        ListNode current = parent.getNeighbors().getHead();
+
+        while(current != null) {
+            if(current.getData() == child) return true;
+            current = current.getNext();
+        }
+
+        return false;
+
+    }
 
     private char getSymbol(NodeType type) {
 

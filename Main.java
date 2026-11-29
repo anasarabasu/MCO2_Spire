@@ -1,10 +1,25 @@
+import java.util.Map;
+
 public class Main {
 
     public static void main(String[] args) {
 
-       MapGen map = new MapGen();
-
+        MapGen map = new MapGen();
         map.generateMap();
+
+        Node[][] grid = map.getGrid();
+        Map<Node, LinkedList> edges = map.getEdges();
+
+        System.out.println("\n--------------------------------------\n\nDFS STATS\n");
+        for(DFS.Result result : DFS.findAll(grid, edges).values()) {
+            System.out.println(result);
+            System.out.printf(
+                "Time: %.6f ms%n%n",
+                result.getElapsedMillis()
+            );
+        }
+        System.out.println("--------------------------------------");
+        System.out.println("--------------------------------------\n\nBFS STATS\n");
 
 
     }

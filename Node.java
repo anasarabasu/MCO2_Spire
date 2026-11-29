@@ -13,12 +13,15 @@ enum NodeType {
 
 public class Node {
 
-    int id;
-    int row;
-    int col;
-    NodeType type;
+    private int id;
+    private int row;
+    private int col;
+    private NodeType type;
 
-    ArrayList<Node> neighbors = new ArrayList<>();
+    public NodeType getType() {return type;}
+
+
+    private LinkedList neighbors = new LinkedList();
 
 
     public Node(int id, int row, int col, NodeType type) {
@@ -34,5 +37,5 @@ public class Node {
 
     @Override
     public String toString() {return id + " (" + type + ") [" + row + "," + col + "]";}
-    
+
 }

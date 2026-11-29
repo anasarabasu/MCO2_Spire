@@ -1,9 +1,9 @@
 class ListNode {
 
-    Node data;
-    ListNode next;
+    public Node data;
+    public ListNode next;
 
-    ListNode(Node data) {
+    public ListNode(Node data) {
         this.data = data;
         this.next = null;
     }
@@ -16,7 +16,7 @@ public class LinkedList {
     private ListNode head;
     private ListNode tail;
 
-    public  void add(Node node) {
+    public void add(Node node) {
 
         ListNode newNode = new ListNode(node);
 

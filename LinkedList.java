@@ -34,6 +34,5 @@ public class LinkedList {
     public ListNode getHead() {return head;}
 
     public boolean isEmpty() {return head == null;}
-    }
 
 }

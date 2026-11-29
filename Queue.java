@@ -1,11 +1,6 @@
-import java.lang.reflect.Array;
+public class Queue {
 
-// JUST MODIFY THIS
-
-
-public class Queue<E>{
-
-    private E[] queue;
+    private Node[] queue;
 
     private int size = 0;
     private int capacity;
@@ -16,9 +11,8 @@ public class Queue<E>{
     private int tail = 0;
 
 
-    @SuppressWarnings("unchecked")
-    public Queue(Class<E> type, int capacity) {
-        queue = (E[]) Array.newInstance(type, capacity);
+    public Queue(int capacity) {
+        queue = new Node[capacity];
         this.capacity = capacity;
     }
 
@@ -26,8 +20,8 @@ public class Queue<E>{
     /**
      * @return The element at the head of the queue
      */
-    public E getHead() {
-        E element = null;
+    public Node getHead() {
+        Node element = null;
 
         if(isEmpty()) System.out.println("Queue has no elements!");
         else element = queue[head];
@@ -39,8 +33,8 @@ public class Queue<E>{
     /**
      * @return The element at the tail of the queue
      */
-    public E getTail() {
-        E element = null;
+    public Node getTail() {
+        Node element = null;
 
         if(isEmpty()) System.out.println("Queue has no elements!");
         else element = queue[(tail - 1 + capacity) % capacity];
@@ -64,7 +58,7 @@ public class Queue<E>{
     /**
      * Appends an element to the end of the queue
      */
-    public void enqueue(E element) {
+    public void enqueue(Node element) {
         if(isFull()) System.out.println("Queue is full!");
         else {
             queue[tail] = element;
@@ -80,8 +74,8 @@ public class Queue<E>{
      * Removes the first element from the queue
      * @return The discarded element
      */
-    public E dequeue() {
-        E element = null;
+    public Node dequeue() {
+        Node element = null;
 
         if(isEmpty()) System.out.println("Queue has no elements!");
         else {
@@ -98,7 +92,7 @@ public class Queue<E>{
 
     public String iterate() {
         String string = "";
-        for (E e : queue) 
+        for (Node e : queue) 
             if(e != null) string = string.concat(e + " ");
         
         System.out.print(string);

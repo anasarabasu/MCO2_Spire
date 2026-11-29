@@ -14,6 +14,21 @@ The expected output should have three visuals
 1. The adjacency list
 2. The adjacency matrix
 3. A table consisting of the nodes accompanied by its node type
-4. DFS Stats
+4. DFS Stats: different paths data and the table visual
 
 unfortunately, the direction cant be seen here. 
+
+----------------
+
+### Task Distribution
+Ashana
+- Node & LinkedList structs
+- Map generation algo
+- Adjaceny list & matrix + Visual representation (req 1 + 2): 
+- Documentation
+
+Johnrae
+- DFS & search implementation (req 3)
+
+Shanric
+- BFS & search implementation (req 3)

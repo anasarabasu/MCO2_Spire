@@ -45,7 +45,7 @@ public class DFS {
                 if (i > 0) result.append(" -> ");
                 result.append(path.get(i));
             }
-            return objective + " (count=" + count + "): " + result;
+            return objective + " (count=" + count + "): \n" + result;
         }
     }
 

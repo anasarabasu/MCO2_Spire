@@ -48,7 +48,8 @@ class MapGen {
             int col = random.nextInt(8);
 
             if(grid[row][col] == null) {
-                NodeType type;
+                
+                NodeType type = null;
 
                 switch(row) {
                     case 0 -> type = NodeType.ENEMY;
@@ -56,15 +57,38 @@ class MapGen {
                     default -> type = randomType();
                 }
 
-                Node node = new Node(nodesPlaced, row, col, type);
+                if(!hasSameTypeNeighbour(row, col, type)) {
+                    Node node = new Node(nodesPlaced, row, col, type);
+                
+                    grid[row][col] = node;
+                    nodes[nodeID] = node;
 
-                grid[row][col] = node;
-                nodes[nodeID] = node;
-                nodeID++;
-                nodesPlaced++;
-
+                    nodeID++;
+                    nodesPlaced++;
+                }
             }
         }
+
+    }
+
+
+    private boolean hasSameTypeNeighbour(int row, int col, NodeType type) {
+
+        // Rest/Treasure/Merchant nodes cannot be consecutively occurring for the same type
+        if(type != NodeType.REST && type != NodeType.TREASURE && type != NodeType.MERCHANT) 
+            return false;
+
+        // left side
+        if(col > 0 && grid[row][col - 1] != null) 
+            if(grid[row][col - 1].getType() == type) 
+                    return true;
+
+        // right side
+        if(col < 7 && grid[row][col + 1] != null) 
+            if(grid[row][col + 1].getType() == type) 
+                    return true;
+
+        return false;
 
     }
 
@@ -85,9 +109,10 @@ class MapGen {
     public void printMap() {
 
         for(int row = 0; row < 12; row++) {
+            System.out.print("|");
             for(int col = 0; col < 8; col++) {
-                if(grid[row][col] == null) System.out.print("[ ] ");
-                else System.out.print("[" + getSymbol(grid[row][col].getType()) + "] ");
+                if(grid[row][col] == null) System.out.print("   |");
+                else System.out.print(" " + getSymbol(grid[row][col].getType()) + " |");
             }
 
             System.out.println();

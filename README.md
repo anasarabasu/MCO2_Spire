@@ -16,7 +16,9 @@ The expected output should have three visuals
 3. A table consisting of the nodes accompanied by its node type
 4. DFS Stats: different paths data and the table visual
 
-unfortunately, the direction cant be seen here. 
+unfortunately, the direction cant be seen here.
+using https://graph-editor.daikusutora3.workers.dev and pasting the adjacency list allows for the distinguishable map layout
+ 
 
 ----------------
 

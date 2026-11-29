@@ -298,12 +298,12 @@ class MapGen {
         System.out.println("\nADJACENCY LIST\n");
         for(Node node : nodes) {
             if(node != null) {
-                System.out.print(String.format("%02d: ", node.getId()));
+                System.out.print(node.getId() + "" + getSymbol(node.getType()) + ": ");
 
                 ListNode current = node.getNeighbors().getHead();
 
                 while(current != null) {
-                    System.out.print(current.getData().getId() + " ");
+                    System.out.print(current.getData().getId() + "" + getSymbol(current.getData().getType()) + " ");
                     current = current.getNext();
                 }
                 System.out.println();

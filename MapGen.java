@@ -1,4 +1,5 @@
 import java.util.IdentityHashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
@@ -24,6 +25,7 @@ class MapGen {
 
     }
     
+
     public Map<Node, LinkedList> getEdges() {
 
         Map<Node, LinkedList> edges = new IdentityHashMap<>();
@@ -43,6 +45,33 @@ class MapGen {
         }
 
         return edges;
+
+    }
+
+
+    public void printPath(List<Node> path) {
+
+        for(int row = 0; row < rows; row++) {
+            System.out.print("|");
+
+            for(int col = 0; col < cols; col++) {
+                Node node = grid[row][col];
+
+                if(node == null) System.out.print("      |");
+
+                // the path™
+                else if(path.contains(node)) System.out.print(String.format(" %02d", node.getId()) + " " + getSymbol(node.getType()) + " |");
+
+                // not the path
+                else System.out.print(" ---- |");
+            }
+
+            System.out.println();
+        }
+
+        System.out.println();
+
+
     }
 
     // --------------------

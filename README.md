@@ -11,8 +11,9 @@ To run and see the generated node table, adj list, and adj matrix use:
 2. java main > o.txt
 
 The expected output should have three visuals
-1. A table consisting of the nodes accompanied by its node type
-2. The adjacency list
-3. The adjacency matrix
+1. The adjacency list
+2. The adjacency matrix
+3. A table consisting of the nodes accompanied by its node type
+4. DFS Stats
 
 unfortunately, the direction cant be seen here. 

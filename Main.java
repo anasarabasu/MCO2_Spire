@@ -12,6 +12,7 @@ public class Main {
 
         System.out.println("\n--------------------------------------\n\nDFS STATS\n");
         for(DFS.Result result : DFS.findAll(grid, edges).values()) {
+            map.printPath(result.getPath());
             System.out.println(result);
             System.out.printf(
                 "Time: %.6f ms%n%n",

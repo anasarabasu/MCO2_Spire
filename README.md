@@ -22,13 +22,14 @@ unfortunately, the direction cant be seen here.
 
 ### Task Distribution
 Ashana
-- Node & LinkedList structs
 - Map generation algo
 - Adjaceny list & matrix + Visual representation (req 1 + 2): 
 - Documentation
 
 Johnrae
-- DFS & search implementation (req 3)
+- DFS
+- Search algo implementation + Results (req 3 + 4)
 
 Shanric
-- BFS & search implementation (req 3)
+- BFS
+- Search algo implementation + Results (req 3 + 4)

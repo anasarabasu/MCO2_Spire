@@ -8,7 +8,6 @@ enum NodeType {
 
 }
 
-
 public class Node {
 
     private int id;
@@ -45,5 +44,11 @@ public class Node {
         }        
         neighbors.add(node);
     }
+
+    
+    @Override
+    public String toString() {return id + " (" + type + ") [" + row + "," + col + "]";}
+
+
 
 }

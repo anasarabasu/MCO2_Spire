@@ -1,9 +1,17 @@
+package Algo;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.EnumMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+
+import Tools.LinkedList;
+import Tools.ListNode;
+import Tools.Node;
+import Tools.NodeType;
+
 
 public class DFS {
 

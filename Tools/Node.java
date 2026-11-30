@@ -1,12 +1,5 @@
-enum NodeType {
+package Tools;
 
-    ENEMY,
-    MYSTERY,
-    TREASURE,
-    REST,
-    MERCHANT
-
-}
 
 public class Node {
 

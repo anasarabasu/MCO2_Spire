@@ -1,9 +1,17 @@
+package Algo;
+
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-class MapGen {
+import Tools.LinkedList;
+import Tools.ListNode;
+import Tools.Node;
+import Tools.NodeType;
+
+
+public class MapGen {
 
     private int cols = 8;
     private int rows = 12;

@@ -1,5 +1,11 @@
 import java.util.Map;
 
+import Algo.BFS;
+import Algo.DFS;
+import Algo.MapGen;
+import Tools.LinkedList;
+import Tools.Node;
+
 public class Main {
 
     public static void main(String[] args) {
